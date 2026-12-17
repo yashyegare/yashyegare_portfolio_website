@@ -65,7 +65,7 @@ const projects: Project[] = [
     id: 6,
     title: "RS Realty Solutions",
     description:
-      "A multilingual real estate site for Mumbai and Pune homebuyers, with neighbourhood guides, cost calculators, and site visit booking.",
+      "A multilingual real estate site for Mumbai and Pune homebuyers.",
     image: "/images/rs-realty-homepage.jpg",
     tags: ["Next.js", "React", "CSS", "Vercel"],
     github: null,
