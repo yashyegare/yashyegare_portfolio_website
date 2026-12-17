@@ -85,6 +85,14 @@ const resumeData: ResumeData = {
     },
 
     {
+      title: "Automation Engineer",
+      company: "Sachin Gold · Part-time",
+      period: "Dec 2026 - Present",
+      location: "Udgir · Hybrid",
+      responsibilities: [],
+    },
+
+    {
       title: "Technical Consultant",
       company: "Stealth Startup",
       period: "Aug 2024 - Dec 2024",
