@@ -89,6 +89,7 @@ function ExperienceEntry({ job }: { job: WorkExperience }) {
                 <h4 className="font-semibold text-zinc-100">{role.title}</h4>
                 <p className="text-sm text-zinc-400">{role.period}</p>
               </div>
+              {role.summary && <p className="mt-3 text-sm leading-relaxed text-zinc-300">{role.summary}</p>}
               <Responsibilities items={role.responsibilities} />
             </li>
           ))}

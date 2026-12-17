@@ -1,6 +1,7 @@
 export type PreviousRole = {
   title: string
   period: string
+  summary?: string
   responsibilities: string[]
 }
 
@@ -93,9 +94,12 @@ const resumeData: ResumeData = {
         {
           title: "SDE Intern",
           period: "Aug 2026 - Dec 2026",
+          summary: "Built and run multi-tenant products end to end, from database to deployment.",
           responsibilities: [
-            "Built products from scratch across the frontend, backend, and database.",
-            "Managed backend systems, databases, VPS infrastructure, and deployments.",
+            "Architected scalable backend systems with role-based access, background job processing, audit logging and per-tenant data separation",
+            "Built a cross-platform mobile and web app on a shared API contract",
+            "Owned production operations: CI/CD pipelines, containerized deployments on VPS, monitoring, alerting, backups and database migrations",
+            "Shipped features from design to release.",
           ],
         },
       ],
@@ -106,7 +110,8 @@ const resumeData: ResumeData = {
       period: "Dec 2026 - Present",
       location: "Udgir · Hybrid",
       responsibilities: [
-        "Built a B2B site that publishes commodity rates and collects bulk trading enquiries.",
+        "Automate manual plant processes, replacing with digital workflows that save time and reduce errors.",
+        "Built and maintain the company website and manage its business data and systems.",
       ],
     },
 
