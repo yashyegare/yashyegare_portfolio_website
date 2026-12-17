@@ -1,10 +1,13 @@
 import type React from "react";
-import type { Metadata } from "next/dist/lib/metadata/types/metadata-interface";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import ClientLayout from "./ClientLayout";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 const SITE_URL = "https://www.yashyegare.me";
+const SITE_DESCRIPTION = "Yash Yegare is a software developer in Pune building backend systems, AI tools, and web applications.";
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -12,8 +15,7 @@ export const metadata: Metadata = {
     default: "Yash Yegare | Software Developer",
     template: "%s | Yash Yegare",
   },
-  description:
-    "Senior Software Engineer specializing in backend development with Python, FastAPI, and cloud solutions.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "Software Engineer",
     "Python Developer",
@@ -29,11 +31,10 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: SITE_URL,
     title: "Yash Yegare | Software Developer",
-    description:
-      "Senior Software Engineer specializing in backend development with Python, FastAPI, and cloud solutions.",
+    description: SITE_DESCRIPTION,
     siteName: "Yash Yegare Portfolio",
     images: [
       {
@@ -47,8 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Yash Yegare | Software Developer",
-    description:
-      "Senior Software Engineer specializing in backend development with Python, FastAPI, and cloud solutions.",
+    description: SITE_DESCRIPTION,
     images: ["/images/profile.png"],
   },
   icons: {
@@ -82,14 +82,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body>
+      <body className={`${inter.className} antialiased min-h-screen bg-black text-white`}>
         <ClientLayout>{children}</ClientLayout>
         <Analytics />
       </body>
