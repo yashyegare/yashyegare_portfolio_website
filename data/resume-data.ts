@@ -76,7 +76,7 @@ const resumeData: ResumeData = {
 
      {
       title: "SDE Intern",
-      company: "Stealth Startup",
+      company: "Kodeshala LLP",
       period: "Aug 2026 - Present",
       location: "Remote",
       responsibilities: [
