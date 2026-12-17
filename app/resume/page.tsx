@@ -121,6 +121,11 @@ export default function ResumePage() {
         <p className="mt-5 max-w-2xl text-pretty leading-relaxed text-zinc-300">
           {experience[0].title} at {experience[0].company} and {education.degree} student at {education.institution}. I build web applications, backend systems, and data infrastructure.
         </p>
+        <p className="mt-2 hidden text-sm print:block">
+          <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
+          {" · "}
+          <a href="https://www.yashyegare.me/">www.yashyegare.me</a>
+        </p>
         <div id="resume-actions" className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2">
           <ResumeDownloadButton />
           <Button asChild variant="outline" className="min-h-11">
