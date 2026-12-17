@@ -25,7 +25,7 @@ const projects: Project[] = [
     title: "MCP Memory Bridge",
     description:
       "A shared memory server for AI tools like Claude Desktop and Cursor, backed by SQLite with a tamper-evident audit trail.",
-    image: "/images/mcp-memory-bridge-demo.jpg",
+    image: "/images/mcp-memory-bridge-architecture.png",
     tags: ["Python", "MCP", "SQLite"],
     github: "https://github.com/yashyegare/mcp-memory-bridge",
     demo: null,
@@ -65,7 +65,7 @@ const projects: Project[] = [
     id: 6,
     title: "RS Realty Solutions",
     description:
-      "A multilingual real estate site for Mumbai and Pune homebuyers.",
+      "Real estate in Mumbai and Pune.\nCompare costs and book visits.",
     image: "/images/rs-realty-homepage.jpg",
     tags: ["Next.js", "React", "CSS", "Vercel"],
     github: null,
