@@ -42,7 +42,7 @@ export default function ProjectsPage() {
             </div>
             <CardContent className="flex flex-col flex-grow p-6">
               <h2 className="text-xl font-bold mb-2">{project.title}</h2>
-              <p className="text-zinc-400 mb-4 flex-grow">{project.description}</p>
+              <p className="text-zinc-400 mb-4 flex-grow whitespace-pre-line">{project.description}</p>
               <div className="flex flex-wrap gap-2 mb-4">
                 {project.tags.map((tag) => (
                   <span key={tag} className="bg-zinc-800 text-zinc-300 rounded-full px-3 py-1 text-xs">
