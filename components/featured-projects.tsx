@@ -12,11 +12,8 @@ interface FeaturedProjectsProps {
 export function FeaturedProjects({ className, showViewAll = true }: FeaturedProjectsProps) {
   return (
     <section aria-labelledby="featured-projects-title" className={className}>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="featured-projects-title" className="mb-2 text-3xl font-bold">Featured Projects</h2>
-          <p className="text-muted-foreground">Some of my recent work and contributions</p>
-        </div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
+        <h2 id="featured-projects-title" className="text-2xl font-bold tracking-tight sm:text-3xl">Featured Projects</h2>
         {showViewAll && (
           <Button asChild variant="outline" className="group">
             <Link href="/projects">
@@ -27,7 +24,7 @@ export function FeaturedProjects({ className, showViewAll = true }: FeaturedProj
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projectsData.featuredProjects.map((project) => (
           <ProjectCard key={project.id} project={project} heading="h3" />
         ))}
