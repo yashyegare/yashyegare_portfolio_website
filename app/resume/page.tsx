@@ -12,7 +12,7 @@ const { name, title, location, photo, linkedin, github, website } = personalInfo
 
 export const metadata = {
   title: "Résumé",
-  description: "Yash Yegare’s résumé, work as a Founding Engineer, software development skills, and education at COEP Technological University.",
+  description: "Yash Yegare’s résumé, including roles at Kodeshala LLP, software development skills, and education at COEP Technological University.",
   alternates: { canonical: "/resume" },
 }
 
@@ -74,9 +74,9 @@ function ExperienceEntry({ job }: { job: WorkExperience }) {
       {grouped ? (
         <ol className="ml-1.5 mt-5 border-l border-teal-200/30">
           <li className="relative pb-5 pl-5 before:absolute before:-left-[5px] before:top-2 before:h-[9px] before:w-[9px] before:rounded-full before:bg-teal-300">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h4 className="font-semibold text-zinc-100">{job.title}</h4>
-              {current && <span className="rounded-full bg-teal-300/10 px-2 py-0.5 text-xs font-medium text-teal-200">Current role</span>}
+              {job.rolePeriod && <p className="text-sm text-zinc-400">{job.rolePeriod}</p>}
             </div>
             <Responsibilities items={job.responsibilities} />
           </li>
@@ -85,7 +85,10 @@ function ExperienceEntry({ job }: { job: WorkExperience }) {
               key={role.title}
               className="relative pb-5 pl-5 last:pb-0 before:absolute before:-left-[5px] before:top-2 before:h-[9px] before:w-[9px] before:rounded-full before:border before:border-teal-300/70 before:bg-zinc-950"
             >
-              <h4 className="font-semibold text-zinc-100">{role.title}</h4>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h4 className="font-semibold text-zinc-100">{role.title}</h4>
+                <p className="text-sm text-zinc-400">{role.period}</p>
+              </div>
               <Responsibilities items={role.responsibilities} />
             </li>
           ))}
@@ -119,7 +122,7 @@ export default function ResumePage() {
           </div>
         </div>
         <p className="mt-5 max-w-2xl text-pretty leading-relaxed text-zinc-300">
-          {experience[0].title} at {experience[0].company} and {education.degree} student at {education.institution}. I build web applications, backend systems, and data infrastructure.
+          I build web applications, backend systems, and data infrastructure while pursuing an {education.degree} at {education.institution}.
         </p>
         <p className="mt-2 hidden text-sm print:block">
           <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>

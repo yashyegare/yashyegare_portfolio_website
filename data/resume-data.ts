@@ -1,5 +1,6 @@
 export type PreviousRole = {
   title: string
+  period: string
   responsibilities: string[]
 }
 
@@ -9,6 +10,7 @@ export type WorkExperience = {
   period: string
   location: string
   responsibilities: string[]
+  rolePeriod?: string
   previousRoles?: PreviousRole[]
 }
 
@@ -84,11 +86,13 @@ const resumeData: ResumeData = {
       title: "Founding Engineer",
       company: "Kodeshala LLP",
       period: "Aug 2026 - Present",
+      rolePeriod: "From Jan 2027",
       location: "Remote",
       responsibilities: [],
       previousRoles: [
         {
           title: "SDE Intern",
+          period: "Aug 2026 - Dec 2026",
           responsibilities: [
             "Built products from scratch across the frontend, backend, and database.",
             "Managed backend systems, databases, VPS infrastructure, and deployments.",
