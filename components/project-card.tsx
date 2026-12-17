@@ -38,9 +38,9 @@ export function ProjectCard({ project, heading: Heading }: { project: Project; h
           ))}
         </ul>
         {(project.demo || project.github) && (
-          <div className="mt-auto grid grid-cols-2 gap-2">
+          <div className="mt-auto grid grid-flow-col auto-cols-fr gap-2">
             {project.demo && (
-              <Button asChild size="sm" className="col-start-1 row-start-1 min-h-10 px-2">
+              <Button asChild size="sm" className="min-h-10 px-2">
                 <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Demo for ${project.title}`}>
                   <ExternalLink aria-hidden="true" />
                   Demo
@@ -48,7 +48,7 @@ export function ProjectCard({ project, heading: Heading }: { project: Project; h
               </Button>
             )}
             {project.github && (
-              <Button asChild variant="outline" size="sm" className="col-start-2 row-start-1 min-h-10 px-2">
+              <Button asChild variant="outline" size="sm" className="min-h-10 px-2">
                 <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Code for ${project.title}`}>
                   <Github aria-hidden="true" />
                   Code
