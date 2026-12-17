@@ -15,7 +15,7 @@ const projects: Project[] = [
     description:
       "Web-based platform that allows to predict the final positions of Formula 1 Grand Prix races.",
     image:
-      "/images/F1.png",
+      "/images/f1-race-lab.webp",
     tags: ["Next.js", "Tailwind CSS", "Python", "Flask", "PostgreSQL", "scikit-learn"],
     github: "https://github.com/yashyegare/Formula-1-Prediction",
     demo: "https://nextjs-app-yashyegare.vercel.app/",
@@ -32,7 +32,7 @@ const projects: Project[] = [
   },
   {
     id: 3,
-    title: "Business Website",
+    title: "Sachin Gold",
     description:
       "A B2B agro-commodity digital storefront to drive bulk trading inquiries.",
     image: "/images/sachin-gold-homepage.jpg",
@@ -42,14 +42,14 @@ const projects: Project[] = [
   },
   {
     id: 1,
-    title: "Discord like app for developers",
-    description: "A Web application that enables users to interact with eachother.",
+    title: "Discord-like App for Developers",
+    description: "A web application where developers can connect and chat.",
 
     image:
       "/images/dlad.png",
     tags: ["Python", "Django", "DRF"],
     github: "https://github.com/yashyegare/dlad",
-    demo: "https://github.com/yashyegare/dlad",
+    demo: null,
   },
   {
     id: 2,

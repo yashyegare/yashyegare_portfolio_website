@@ -1,66 +1,78 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 interface HeaderClientProps {
   navItems: { name: string; path: string }[]
 }
 
 export function HeaderClient({ navItems }: HeaderClientProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
 
   useEffect(() => {
-    setMobileMenuOpen(false)
+    setOpen(false)
   }, [pathname])
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setMobileMenuOpen(false)
-      }
+    const desktop = window.matchMedia("(min-width: 768px)")
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false)
     }
-
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
+    desktop.addEventListener("change", closeOnDesktop)
+    return () => desktop.removeEventListener("change", closeOnDesktop)
   }, [])
 
   return (
-    <div className="flex items-center">
-      {/* Mobile Menu Button */}
+    <div
+      className="flex flex-1 justify-end md:justify-start"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false)
+          toggle.current?.focus()
+        }
+      }}
+    >
       <Button
+        ref={toggle}
+        size="icon"
         variant="ghost"
-        className="px-2 md:hidden"
-        aria-label="Toggle Menu"
-        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        className="h-11 w-11 md:hidden"
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={open}
+        aria-controls="primary-navigation"
+        onClick={() => setOpen(!open)}
       >
-        {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </Button>
 
-      {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 top-14 z-50 grid h-[calc(100vh-3.5rem)] grid-flow-row auto-rows-max overflow-auto p-6 pb-32 shadow-md animate-in slide-in-from-bottom-80 md:hidden bg-black border-t border-zinc-800">
-          <div className="relative z-20 grid gap-6 rounded-md p-4">
-            <nav className="grid grid-flow-row auto-rows-max text-sm">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  className={`flex w-full items-center rounded-md p-2 text-sm font-medium ${
-                    pathname === item.path ? "bg-zinc-800 text-white" : "hover:bg-zinc-800 text-zinc-400"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
-      )}
+      <nav
+        id="primary-navigation"
+        aria-label="Primary"
+        className={`${open ? "menu-entrance grid" : "hidden"} absolute inset-x-0 top-full gap-1 border-b border-zinc-800 bg-black p-4 shadow-xl md:static md:flex md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+      >
+        {navItems.map(({ name, path }) => {
+          const active = pathname === path
+          return (
+            <Link
+              key={path}
+              href={path}
+              aria-current={active ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors ${
+                active ? "bg-white/10 text-white" : "text-zinc-300 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              {name}
+            </Link>
+          )
+        })}
+      </nav>
     </div>
   )
 }
