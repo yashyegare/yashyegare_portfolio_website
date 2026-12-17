@@ -46,8 +46,8 @@ const projects: Project[] = [
     title: "Business Website",
     description:
       "A B2B agro-commodity digital storefront to drive bulk trading inquiries.",
-    image: "/images/sachin_gold.png",
-    tags: ["JS", "HTML", "Bootstrap", "PHP"],
+    image: "/images/sachin-gold-homepage.jpg",
+    tags: ["Next.js", "React", "Tailwind CSS"],
     github: "https://github.com/yashyegare/sachin_gold",
     demo: "https://sachingold.com/",
   },
