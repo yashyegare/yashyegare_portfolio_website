@@ -1,9 +1,15 @@
+export type PreviousRole = {
+  title: string
+  responsibilities: string[]
+}
+
 export type WorkExperience = {
   title: string
   company: string
   period: string
   location: string
   responsibilities: string[]
+  previousRoles?: PreviousRole[]
 }
 
 export type Language = {
@@ -29,9 +35,6 @@ export type ResumeData = {
     github: string | null
     website: string
     photo?: string
-    yearsOfExperience: string
-    teamLeadExperience: string
-    College: string
   }
   summary: string[]
   skills: {
@@ -42,6 +45,7 @@ export type ResumeData = {
     Tools: string[]
   }
   experience: WorkExperience[]
+  education: { degree: string; institution: string; location: string; graduationYear: string }
   hardSkills: string[]
   softSkills: string[]
   languages: Language[]
@@ -60,11 +64,14 @@ const resumeData: ResumeData = {
     github: "github.com/yashyegare/",
     website: "leetcode.com/u/yashhx18/",
     photo: "/images/profile.png",
-    yearsOfExperience: "Software developer with 1+ years of experience building ",
-    teamLeadExperience: "robust web applications and a passion for continuous learning that started with Java in college.",
-    College : "Pursuing M.Tech at COEP Technological University, Pune ('27 batch)", 
   },
   summary: ["Developer / Tinkerer / Absurdist"],
+  education: {
+    degree: "M.Tech",
+    institution: "COEP Technological University",
+    location: "Pune, India",
+    graduationYear: "2027",
+  },
   skills: {
     languages: ["Java", "Python", "R", "HTML/CSS", "Js", "FastAPI", "Django REST", "Node.js", "Next.js", "Express", "Apache Spark"],
     // architecture: ["CleanCode/Architecture", "DDD", "Microservices", "Pub/Sub", "BFF", "REST", "GraphQL"],
@@ -73,23 +80,30 @@ const resumeData: ResumeData = {
     Tools: ["GIT", "Linux", "Postman", "Figma"],
   },
   experience: [
-
-     {
-      title: "SDE Intern",
+    {
+      title: "Founding Engineer",
       company: "Kodeshala LLP",
       period: "Aug 2026 - Present",
       location: "Remote",
-      responsibilities: [
-        "Focus areas: Backend Development, Data Systems, Cloud Object Storage, Docker, VPS Infrastructure, System Scaling.",
+      responsibilities: [],
+      previousRoles: [
+        {
+          title: "SDE Intern",
+          responsibilities: [
+            "Built products from scratch across the frontend, backend, and database.",
+            "Managed backend systems, databases, VPS infrastructure, and deployments.",
+          ],
+        },
       ],
     },
-
     {
       title: "Automation Engineer",
       company: "Sachin Gold · Part-time",
       period: "Dec 2026 - Present",
       location: "Udgir · Hybrid",
-      responsibilities: [],
+      responsibilities: [
+        "Built a B2B site that publishes commodity rates and collects bulk trading enquiries.",
+      ],
     },
 
     {

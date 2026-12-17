@@ -1,0 +1,62 @@
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.resume-page) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body:has(.resume-page) {
+    background: white !important;
+  }
+
+  body:has(.resume-page) > div > :is(header, footer),
+  .resume-page :is(#resume-sections, #resume-actions),
+  .resume-page > header img {
+    display: none !important;
+  }
+
+  .resume-page {
+    max-width: none !important;
+    padding: 0 !important;
+    font-size: 10pt;
+  }
+
+  .resume-page * {
+    color: #18181b !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  .resume-page > header,
+  .resume-page section .border {
+    background: white !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .resume-page > header {
+    padding: 0 0 8pt !important;
+    border: 0;
+  }
+
+  .resume-page > div {
+    display: block !important;
+    margin-top: 12pt !important;
+  }
+
+  .resume-page section {
+    margin-top: 16pt !important;
+  }
+
+  .resume-page section > h2 {
+    break-after: avoid;
+  }
+
+  .resume-page #experience .border,
+  .resume-page #education .border {
+    break-inside: avoid;
+  }
+}
