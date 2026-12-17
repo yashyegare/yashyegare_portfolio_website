@@ -1,47 +1,45 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Github, Linkedin, Mail, MapPin } from "lucide-react"
+import { ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react"
 import resumeData from "@/data/resume-data"
 
 export function ServerHeroSection() {
   return (
-    <div className="grid lg:grid-cols-[1fr_auto] items-start gap-12 lg:gap-16">
+    <div className="hero-entrance grid lg:grid-cols-[1fr_auto] items-start gap-8 lg:gap-16">
       <div className="flex flex-col space-y-6">
         <div className="space-y-2">
-          <h1 className="text-5xl font-bold tracking-tight sm:text-6xl">{resumeData.personalInfo.name}</h1>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{resumeData.personalInfo.name}</h1>
           <div className="flex items-center gap-2 text-zinc-400">
             <span className="text-xl">{resumeData.personalInfo.title}</span>
           </div>
           <div className="flex items-center gap-2 text-zinc-400">
-            <MapPin className="h-4 w-4" />
+            <MapPin aria-hidden="true" className="h-4 w-4" />
             <span>{resumeData.personalInfo.location}</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-4">
-          <Link href="/resume">
-            <Button size="lg" className="bg-white text-black hover:bg-zinc-200 dark:bg-white dark:text-black">
-              View Resume
-            </Button>
-          </Link>
-          <Link href="/contact">
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-white/20 text-white hover:bg-white/10 dark:border-white/20 dark:text-white"
-            >
-              Contact Me
-            </Button>
-          </Link>
+        <p className="max-w-md text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg">
+          I build backend systems, AI tools, and web applications.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button asChild size="lg" className="px-5">
+            <Link href="#featured-projects">
+              View Projects <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="px-5">
+            <Link href="/resume">View Résumé</Link>
+          </Button>
         </div>
 
-        <div className="flex gap-6">
+        <div className="-ml-2 flex items-center gap-2">
           <Link
             href={`https://${resumeData.personalInfo.github}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
           >
             <Github className="h-5 w-5" />
             <span className="sr-only">GitHub</span>
@@ -50,18 +48,21 @@ export function ServerHeroSection() {
             href={`https://${resumeData.personalInfo.linkedin}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
           >
             <Linkedin className="h-5 w-5" />
             <span className="sr-only">LinkedIn</span>
           </Link>
           <a
             href={`mailto:${resumeData.personalInfo.email}`}
-            className="text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
           >
             <Mail className="h-5 w-5" />
             <span className="sr-only">Email</span>
           </a>
+          <Link href="/contact" className="ml-2 inline-flex min-h-11 items-center rounded-md px-2 text-sm text-zinc-300 hover:text-white">
+            Contact
+          </Link>
         </div>
       </div>
 
@@ -71,6 +72,7 @@ export function ServerHeroSection() {
             src="/images/profile.png"
             alt={resumeData.personalInfo.name}
             fill
+            sizes="(min-width: 640px) 224px, 192px"
             className="object-cover object-center"
             priority
           />
