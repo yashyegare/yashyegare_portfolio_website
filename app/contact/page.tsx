@@ -1,94 +1,48 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Github, Linkedin, Mail, MapPin } from "lucide-react"
-import Link from "next/link"
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react"
+import { CopyEmailButton } from "@/components/copy-email-button"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import resumeData from "@/data/resume-data"
 
 export const metadata = {
   title: "Contact",
-  description: `Get in touch with Yash Yegare for opportunities, collaborations, or just to say hello.`,
-  alternates: {
-    canonical: "/contact",
-  },
+  description: "Get in touch with Yash Yegare about projects, collaborations, or opportunities.",
+  alternates: { canonical: "/contact" },
 }
 
 export default function ContactPage() {
-  // Ensure we have the personal info data with fallbacks
-  const email = resumeData?.personalInfo?.email || "tbzyash1@gmail.com"
-  const location = resumeData?.personalInfo?.location || "Pune, India"
-  const github = resumeData?.personalInfo?.github || "github.com/yashyegare/"
-  const linkedin = resumeData?.personalInfo?.linkedin || "linkedin.com/in/yashyegare/"
+  const { email, location, github, linkedin } = resumeData.personalInfo
 
   return (
-    <div className="container py-12">
-      <div className="max-w-3xl mx-auto">
-        <div>
-          <h1 className="text-4xl font-bold mb-4">Contact Me</h1>
-          <p className="text-xl text-muted-foreground mb-8">
-            Get in touch for opportunities, collaborations, or just to say hello
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          <Card className="bg-zinc-900/50 border-zinc-800/50">
-            <CardContent className="p-6">
-              <h2 className="text-xl font-bold mb-4">Contact Information</h2>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 text-white mt-0.5" />
-                  <div>
-                    <p className="font-medium">Email</p>
-                    <a href={`mailto:${email}`} className="text-zinc-400 hover:text-white">
-                      {email}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-white mt-0.5" />
-                  <div>
-                    <p className="font-medium">Location</p>
-                    <p className="text-zinc-400">{location}</p>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-zinc-900/50 border-zinc-800/50">
-            <CardContent className="p-6">
-              <h2 className="text-xl font-bold mb-4">Connect with Me</h2>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href={`https://${github}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 rounded-md px-4 py-2 transition-colors"
-                >
-                  <Github className="h-5 w-5" />
-                  GitHub
-                </Link>
-                <Link
-                  href={`https://${linkedin}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 rounded-md px-4 py-2 transition-colors"
-                >
-                  <Linkedin className="h-5 w-5" />
-                  LinkedIn
-                </Link>
-
-                
-                <a
-                  href={`mailto:${email}`}
-                  className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 rounded-md px-4 py-2 transition-colors"
-                >
-                  <Mail className="h-5 w-5" />
-                  Email
-                </a>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+    <div className="container page-shell">
+      <div className="max-w-3xl">
+        <h1 className="text-4xl font-bold tracking-tight">Contact</h1>
+        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+          Reach out about a project, collaboration, or opportunity.
+        </p>
       </div>
+
+      <Card className="mt-6 max-w-3xl border-white/10 bg-zinc-950 p-5 sm:p-7">
+        <h2 className="text-xl font-semibold tracking-tight">Email</h2>
+        <p className="mt-2 select-all break-all text-zinc-300">{email}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Button asChild variant="accent" className="min-h-11">
+            <a href={`mailto:${email}`}><Mail aria-hidden="true" /> Email me</a>
+          </Button>
+          <CopyEmailButton email={email} />
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-4 text-sm text-zinc-400">
+          <p className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="h-4 w-4" />{location}</p>
+          <a href={`https://${linkedin}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-zinc-300 hover:text-teal-200">
+            <Linkedin aria-hidden="true" className="h-4 w-4" /> LinkedIn <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+          </a>
+          {github && (
+            <a href={`https://${github}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-zinc-300 hover:text-teal-200">
+              <Github aria-hidden="true" className="h-4 w-4" /> GitHub <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
+      </Card>
     </div>
   )
 }
