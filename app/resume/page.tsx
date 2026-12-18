@@ -1,14 +1,18 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, MapPin } from "lucide-react"
+import { ArrowUpRight, Download, MapPin } from "lucide-react"
+import { ResumeSectionNav } from "@/components/resume-section-nav"
+import { getRoleStatus } from "@/lib/resume-role-status"
 import { ResumeDownloadButton } from "@/components/resume-download-button"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import resumeData, { type WorkExperience } from "@/data/resume-data"
+import resumeData, { type PreviousRole, type WorkExperience } from "@/data/resume-data"
 import "./resume.css"
 
 const { personalInfo, experience, education, skills, leadership, communityInvolvement, publications, languages } = resumeData
-const { name, title, location, photo, linkedin, github, website } = personalInfo
+const { name, title, location, photo, linkedin, github } = personalInfo
+
+export const revalidate = 3600
 
 export const metadata = {
   title: "Résumé",
@@ -36,7 +40,6 @@ const skillGroups = [
 const profileLinks = [
   { label: "LinkedIn", href: `https://${linkedin}` },
   ...(github ? [{ label: "GitHub", href: `https://${github}` }] : []),
-  { label: "LeetCode", href: `https://${website}` },
 ]
 
 function Responsibilities({ items }: { items: string[] }) {
@@ -49,9 +52,17 @@ function Responsibilities({ items }: { items: string[] }) {
   )
 }
 
-function ExperienceEntry({ job }: { job: WorkExperience }) {
+function RoleBadge({ status }: { status: string }) {
+  return <span className="rounded-full bg-teal-300/10 px-2 py-0.5 text-xs font-medium text-teal-200">{status}</span>
+}
+
+function ExperienceEntry({ job, now }: { job: WorkExperience; now: number }) {
   const grouped = Boolean(job.previousRoles?.length)
-  const current = job.period.endsWith("Present")
+  const status = getRoleStatus(job, now)
+  const roles: PreviousRole[] = [
+    { title: job.title, period: status.period, responsibilities: job.responsibilities },
+    ...(job.previousRoles ?? []),
+  ]
 
   return (
     <Card className="min-w-0 border-white/10 bg-zinc-950 p-4 sm:p-6">
@@ -61,36 +72,40 @@ function ExperienceEntry({ job }: { job: WorkExperience }) {
             <h3 className="text-lg font-semibold leading-snug text-zinc-100">
               {grouped ? job.company : job.title}
             </h3>
-            {!grouped && current && <span className="rounded-full bg-teal-300/10 px-2 py-0.5 text-xs font-medium text-teal-200">Current role</span>}
+            {!grouped && status.badge && <RoleBadge status={status.badge} />}
           </div>
           {!grouped && <p className="mt-1 text-sm text-zinc-300">{job.company}</p>}
         </div>
         <div className="flex flex-wrap gap-x-2 text-sm text-zinc-400 sm:block sm:text-right">
-          <p>{job.period}</p>
+          {!grouped && <p>{job.period}</p>}
           <p>{job.location}</p>
         </div>
       </div>
 
       {grouped ? (
-        <ol className="ml-1.5 mt-5 border-l border-teal-200/30">
-          <li className="relative pb-5 pl-5 before:absolute before:-left-[5px] before:top-2 before:h-[9px] before:w-[9px] before:rounded-full before:bg-teal-300">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h4 className="font-semibold text-zinc-100">{job.title}</h4>
-              {job.rolePeriod && <p className="text-sm text-zinc-400">{job.rolePeriod}</p>}
-            </div>
-            <Responsibilities items={job.responsibilities} />
-          </li>
-          {job.previousRoles?.map((role) => (
+        <ol role="list" aria-label={`Roles at ${job.company}`} className="mt-5 list-none border-t border-white/10 pt-4">
+          {roles.map((role, index) => (
             <li
-              key={role.title}
-              className="relative pb-5 pl-5 last:pb-0 before:absolute before:-left-[5px] before:top-2 before:h-[9px] before:w-[9px] before:rounded-full before:border before:border-teal-300/70 before:bg-zinc-950"
+              key={`${role.title}-${role.period}`}
+              className="relative pb-4 pl-6 last:pb-0 after:absolute after:-bottom-4 after:left-[5px] after:top-[17px] after:w-px after:bg-teal-200/25 last:after:hidden"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h4 className="font-semibold text-zinc-100">{role.title}</h4>
-                <p className="text-sm text-zinc-400">{role.period}</p>
+              <span
+                aria-hidden="true"
+                className={`absolute left-0 top-[11px] h-[11px] w-[11px] rounded-full border ${
+                  index === 0 ? "border-teal-300 bg-teal-300" : "border-teal-200/50 bg-zinc-950"
+                }`}
+              />
+              <div className="rounded-lg border border-white/10 bg-white/[0.025] px-3 py-2.5 sm:px-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h4 className="font-semibold text-zinc-100">{role.title}</h4>
+                    {index === 0 && status.badge && <RoleBadge status={status.badge} />}
+                  </div>
+                  <p className="rounded-md bg-white/5 px-2 py-0.5 text-sm tabular-nums text-zinc-300">{role.period}</p>
+                </div>
+                {role.summary && <p className="mt-3 text-sm leading-relaxed text-zinc-300">{role.summary}</p>}
+                <Responsibilities items={role.responsibilities} />
               </div>
-              {role.summary && <p className="mt-3 text-sm leading-relaxed text-zinc-300">{role.summary}</p>}
-              <Responsibilities items={role.responsibilities} />
             </li>
           ))}
         </ol>
@@ -102,8 +117,10 @@ function ExperienceEntry({ job }: { job: WorkExperience }) {
 }
 
 export default function ResumePage() {
+  const now = Date.now()
+
   return (
-    <div className="resume-page container py-8 sm:py-12">
+    <div className="resume-page container page-shell">
       <header className="hero-entrance rounded-2xl border border-white/10 bg-zinc-950 p-4 sm:p-7">
         <div className="flex items-start gap-4 sm:gap-6">
           <Image
@@ -131,6 +148,11 @@ export default function ResumePage() {
           <a href="https://www.yashyegare.me/">www.yashyegare.me</a>
         </p>
         <div id="resume-actions" className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2">
+          <Button asChild variant="accent" className="min-h-11">
+            <a href="/api/resume-pdf" download="Yash-Yegare-Resume.pdf">
+              <Download aria-hidden="true" /> Download PDF
+            </a>
+          </Button>
           <ResumeDownloadButton />
           <Button asChild variant="outline" className="min-h-11">
             <Link href="/contact">Get in Touch</Link>
@@ -152,28 +174,18 @@ export default function ResumePage() {
       </header>
 
       <div className="mt-8 grid min-w-0 gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">
-        <nav id="resume-sections" aria-label="Résumé sections" className="flex flex-wrap gap-1 self-start lg:sticky lg:top-20 lg:grid">
-          {sections.map((section) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="inline-flex min-h-11 items-center rounded-md border border-white/10 px-3 text-sm text-zinc-300 transition-colors hover:border-teal-300/30 hover:bg-teal-300/10 hover:text-teal-200 lg:border-transparent"
-            >
-              {section.name}
-            </a>
-          ))}
-        </nav>
+        <ResumeSectionNav sections={sections} />
 
         <div className="min-w-0 space-y-10 sm:space-y-12">
           <section id="experience" aria-labelledby="experience-heading" className="scroll-mt-20 space-y-3">
-            <h2 id="experience-heading" className="mb-4 text-2xl font-bold tracking-tight">Work Experience</h2>
+            <h2 id="experience-heading" tabIndex={-1} className="mb-4 scroll-mt-24 text-2xl font-bold tracking-tight">Work Experience</h2>
             {experience.map((job) => (
-              <ExperienceEntry key={`${job.company}-${job.title}`} job={job} />
+              <ExperienceEntry key={`${job.company}-${job.title}`} job={job} now={now} />
             ))}
           </section>
 
           <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-20">
-            <h2 id="skills-heading" className="mb-4 text-2xl font-bold tracking-tight">Skills</h2>
+            <h2 id="skills-heading" tabIndex={-1} className="mb-4 scroll-mt-24 text-2xl font-bold tracking-tight">Skills</h2>
             <Card className="grid gap-5 border-white/10 bg-zinc-950 p-4 sm:grid-cols-2 sm:p-6">
               {skillGroups.map(({ label, values }) => (
                 <div key={label} className="min-w-0">
@@ -191,7 +203,7 @@ export default function ResumePage() {
           </section>
 
           <section id="education" aria-labelledby="education-heading" className="scroll-mt-20">
-            <h2 id="education-heading" className="mb-4 text-2xl font-bold tracking-tight">Education</h2>
+            <h2 id="education-heading" tabIndex={-1} className="mb-4 scroll-mt-24 text-2xl font-bold tracking-tight">Education</h2>
             <Card className="flex flex-wrap justify-between gap-2 border-white/10 bg-zinc-950 p-4 sm:p-6">
               <div>
                 <h3 className="text-lg font-semibold">{education.degree}</h3>
@@ -204,8 +216,8 @@ export default function ResumePage() {
 
           {leadership.length > 0 && (
             <section id="leadership" aria-labelledby="leadership-heading" className="scroll-mt-20">
-              <h2 id="leadership-heading" className="mb-4 text-2xl font-bold tracking-tight">Leadership &amp; Involvement</h2>
-              <Card className="divide-y divide-white/10 border-white/10 bg-zinc-950 px-4 sm:px-6">
+              <h2 id="leadership-heading" tabIndex={-1} className="mb-4 scroll-mt-24 text-2xl font-bold tracking-tight">Leadership &amp; Involvement</h2>
+              <div className="divide-y divide-white/10 border-y border-white/10">
                 {leadership.map((role) => (
                   <div key={`${role.organization}-${role.title}`} className="py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -216,14 +228,14 @@ export default function ResumePage() {
                     <p className="mt-2 text-sm leading-relaxed text-zinc-300">{role.description}</p>
                   </div>
                 ))}
-              </Card>
+              </div>
             </section>
           )}
 
           {communityInvolvement.length > 0 && (
             <section id="community" aria-labelledby="community-heading" className="scroll-mt-20">
-              <h2 id="community-heading" className="mb-4 text-2xl font-bold tracking-tight">Community Involvement</h2>
-              <Card className="divide-y divide-white/10 border-white/10 bg-zinc-950 px-4 sm:px-6">
+              <h2 id="community-heading" tabIndex={-1} className="mb-4 scroll-mt-24 text-2xl font-bold tracking-tight">Community Involvement</h2>
+              <div className="divide-y divide-white/10 border-y border-white/10">
                 {communityInvolvement.map((role) => (
                   <div key={role.organization} className="py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -234,13 +246,13 @@ export default function ResumePage() {
                     <p className="mt-2 text-sm leading-relaxed text-zinc-300">{role.description}</p>
                   </div>
                 ))}
-              </Card>
+              </div>
             </section>
           )}
 
           {publications.length > 0 && (
             <section id="publications" aria-labelledby="publications-heading" className="scroll-mt-20">
-              <h2 id="publications-heading" className="mb-4 text-2xl font-bold tracking-tight">Publications</h2>
+              <h2 id="publications-heading" tabIndex={-1} className="mb-4 scroll-mt-24 text-2xl font-bold tracking-tight">Publications</h2>
               <Card className="divide-y divide-white/10 border-white/10 bg-zinc-950 px-4 sm:px-6">
                 {publications.map((publication) => (
                   <div key={publication.title} className="py-4">
@@ -256,7 +268,7 @@ export default function ResumePage() {
 
           {languages.length > 0 && (
             <section id="languages" aria-labelledby="languages-heading" className="scroll-mt-20">
-              <h2 id="languages-heading" className="mb-4 text-2xl font-bold tracking-tight">Languages</h2>
+              <h2 id="languages-heading" tabIndex={-1} className="mb-4 scroll-mt-24 text-2xl font-bold tracking-tight">Languages</h2>
               <dl className="grid gap-3 sm:grid-cols-2">
                 {languages.map((language) => (
                   <div key={language.name} className="rounded-lg border border-white/10 bg-zinc-950 p-4">
