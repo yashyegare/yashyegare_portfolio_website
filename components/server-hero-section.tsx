@@ -31,7 +31,7 @@ export function ServerHeroSection() {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-2.5">
-          <Button asChild size="lg" className="bg-teal-300 px-4 text-zinc-950 hover:bg-teal-200">
+          <Button asChild variant="accent" size="lg" className="px-4">
             <a href="#featured-projects">View Projects <ArrowDown aria-hidden="true" /></a>
           </Button>
           <Button asChild variant="outline" size="lg" className="px-4">
