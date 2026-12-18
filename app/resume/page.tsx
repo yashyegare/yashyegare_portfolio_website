@@ -3,7 +3,6 @@ import Link from "next/link"
 import { ArrowUpRight, Download, MapPin } from "lucide-react"
 import { ResumeSectionNav } from "@/components/resume-section-nav"
 import { getRoleStatus } from "@/lib/resume-role-status"
-import { ResumeDownloadButton } from "@/components/resume-download-button"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import resumeData, { type PreviousRole, type WorkExperience } from "@/data/resume-data"
@@ -153,7 +152,6 @@ export default function ResumePage() {
               <Download aria-hidden="true" /> Download PDF
             </a>
           </Button>
-          <ResumeDownloadButton />
           <Button asChild variant="outline" className="min-h-11">
             <Link href="/contact">Get in Touch</Link>
           </Button>
