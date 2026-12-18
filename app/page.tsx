@@ -9,7 +9,7 @@ export default function Home() {
   const { education } = resumeData
 
   return (
-    <div className="container py-6 sm:py-10">
+    <div className="container page-shell">
       <ServerHeroSection />
 
       <div id="featured-projects" className="mt-9 scroll-mt-20 sm:mt-12">
