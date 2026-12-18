@@ -6,6 +6,8 @@ export type Project = {
   tags: string[]
   github: string | null
   demo: string | null
+  demoLabel?: string
+  featured?: boolean
 }
 
 const projects: Project[] = [
@@ -13,32 +15,37 @@ const projects: Project[] = [
     id: 4,
     title: "F-1 Race Winner Prediction",
     description:
-      "Web-based platform that allows to predict the final positions of Formula 1 Grand Prix races.",
+      "I built a Formula 1 predictor that estimates whether a driver will reach the podium, score points, or finish outside the points.",
     image:
       "/images/f1-race-lab.webp",
     tags: ["Next.js", "Tailwind CSS", "Python", "Flask", "PostgreSQL", "scikit-learn"],
     github: "https://github.com/yashyegare/Formula-1-Prediction",
     demo: "https://nextjs-app-yashyegare.vercel.app/",
+    demoLabel: "Try predictor",
+    featured: true,
   },
   {
     id: 5,
     title: "MCP Memory Bridge",
     description:
-      "A shared memory server for AI tools like Claude Desktop and Cursor, backed by SQLite with a tamper-evident audit trail.",
+      "I built a shared SQLite memory server that lets Claude Desktop and Cursor share context with a tamper-evident audit trail.",
     image: "/images/mcp-memory-bridge-architecture.png",
     tags: ["Python", "MCP", "SQLite"],
     github: "https://github.com/yashyegare/mcp-memory-bridge",
     demo: null,
+    featured: true,
   },
   {
     id: 3,
     title: "Sachin Gold",
     description:
-      "A B2B agro-commodity digital storefront to drive bulk trading inquiries.",
+      "I built a B2B site that publishes commodity rates and collects bulk trading enquiries.",
     image: "/images/sachin-gold-homepage.jpg",
     tags: ["Next.js", "React", "Tailwind CSS"],
     github: "https://github.com/yashyegare/sachin_gold",
     demo: "https://sachingold.com/",
+    demoLabel: "View website",
+    featured: true,
   },
   {
     id: 1,
@@ -70,10 +77,11 @@ const projects: Project[] = [
     tags: ["Next.js", "React", "CSS", "Vercel"],
     github: null,
     demo: "https://rs-realty-solutions-kohl.vercel.app/",
+    demoLabel: "View website",
   },
 ]
 
-export const featuredProjects = projects
+export const featuredProjects = projects.filter((project) => project.featured)
 
 export default {
   projects,

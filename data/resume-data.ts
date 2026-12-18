@@ -10,8 +10,8 @@ export type WorkExperience = {
   company: string
   period: string
   location: string
+  startsAt?: string
   responsibilities: string[]
-  rolePeriod?: string
   previousRoles?: PreviousRole[]
 }
 
@@ -76,30 +76,29 @@ const resumeData: ResumeData = {
     graduationYear: "2027",
   },
   skills: {
-    languages: ["Java", "Python", "R", "HTML/CSS", "Js", "FastAPI", "Django REST", "Node.js", "Next.js", "Express", "Apache Spark"],
+    languages: ["Python", "FastAPI", "Django REST", "Node.js", "Express", "JavaScript", "Next.js", "Java", "HTML/CSS", "Apache Spark", "R"],
     // architecture: ["CleanCode/Architecture", "DDD", "Microservices", "Pub/Sub", "BFF", "REST", "GraphQL"],
-    cloud: ["GCP", "Docker", "Kubernetes", "GitHub Actions"],
+    cloud: ["Google Cloud", "Docker", "Kubernetes", "GitHub Actions"],
     data: ["PostgreSQL", "SQL Server", "MongoDB"],
-    Tools: ["GIT", "Linux", "Postman", "Figma"],
+    Tools: ["Git", "Linux", "Postman", "Figma"],
   },
   experience: [
     {
       title: "Founding Engineer",
       company: "Kodeshala LLP",
-      period: "Aug 2026 - Present",
-      rolePeriod: "From Jan 2027",
+      period: "Jan 2027 – Present",
+      startsAt: "2027-01-01T00:00:00+05:30",
       location: "Remote",
       responsibilities: [],
       previousRoles: [
         {
           title: "SDE Intern",
-          period: "Aug 2026 - Dec 2026",
-          summary: "Built and run multi-tenant products end to end, from database to deployment.",
+          period: "Aug 2026 – Dec 2026",
+          summary: "Built and operated multi-tenant products from database to deployment.",
           responsibilities: [
-            "Architected scalable backend systems with role-based access, background job processing, audit logging and per-tenant data separation",
-            "Built a cross-platform mobile and web app on a shared API contract",
-            "Owned production operations: CI/CD pipelines, containerized deployments on VPS, monitoring, alerting, backups and database migrations",
-            "Shipped features from design to release.",
+            "Designed multi-tenant backends with per-tenant data isolation, role-based access, background jobs, and audit logs.",
+            "Built a cross-platform mobile and web app against a shared API contract.",
+            "Owned production operations, including CI/CD, container deployment on VPS, monitoring, alerts, backups, and database migrations.",
           ],
         },
       ],
@@ -107,18 +106,18 @@ const resumeData: ResumeData = {
     {
       title: "Automation Engineer",
       company: "Sachin Gold · Part-time",
-      period: "Dec 2026 - Present",
+      period: "Dec 2026 – Present",
       location: "Udgir · Hybrid",
       responsibilities: [
-        "Automate manual plant processes, replacing with digital workflows that save time and reduce errors.",
-        "Built and maintain the company website and manage its business data and systems.",
+        "Replace manual plant processes with digital workflows to reduce repetitive work and data-entry errors.",
+        "Built the company website and maintain it alongside business data and systems.",
       ],
     },
 
     {
       title: "Technical Consultant",
       company: "Stealth Startup",
-      period: "Aug 2024 - Dec 2024",
+      period: "Aug 2024 – Dec 2024",
       location: "Pune, India",
       responsibilities: [
         "Engineered custom automation scripts and database schemas to digitize legacy manufacturing processes, improving data integrity and operational efficiency.",
@@ -130,21 +129,21 @@ const resumeData: ResumeData = {
     {
       title: "Web Development Intern",
       company: "NoQs Digital",
-      period: "Jun 2023 - Aug 2023",
+      period: "Jun 2023 – Aug 2023",
       location: "Remote",
       responsibilities: [
         "Developed responsive websites using WordPress and jQuery, enhancing cross-platform user experience and site interactivity.",
-        "Lead group of 4 developers to ensure efficient completion of tasks.",
-        "Did bugfixing and performed troubleshooting practices.",
+        "Led a team of four developers.",
+        "Diagnosed and fixed website issues.",
       ],
     },
     {
       title: "Project Intern",
       company: "Vodafone Idea Ltd.",
-      period: "Aug 2022 - Oct 2022",
+      period: "Aug 2022 – Oct 2022",
       location: "Remote",
       responsibilities: [
-        "Engineered a real-time ML model utilizing Deep Learning to detect safety helmet compliance with high temporal accuracy..",
+        "Engineered a real-time ML model utilizing Deep Learning to detect safety helmet compliance with high temporal accuracy.",
         "Improved the percentage of correct classifications of the Machine Learning model.",
        
       ],
@@ -153,7 +152,7 @@ const resumeData: ResumeData = {
     // {
     //   title: "Full-Stack Engineer (Part-Time)",
     //   company: "Advogar",
-    //   period: "Aug 2019 - Oct 2021",
+    //   period: "Aug 2019 – Oct 2021",
     //   location: "Remote, Brazil",
     //   responsibilities: [
     //     "Added advanced image processing and third-party integrations to expand API capabilities.",
@@ -165,7 +164,7 @@ const resumeData: ResumeData = {
     // {
     //   title: "Development Team Lead & Software Developer",
     //   company: "Justiça Fácil",
-    //   period: "Mar 2019 - Jul 2020",
+    //   period: "Mar 2019 – Jul 2020",
     //   location: "Remote, Brazil",
     //   responsibilities: [
     //     "Coordinated a distributed team to deliver high-priority features on schedule.",
@@ -245,37 +244,37 @@ const resumeData: ResumeData = {
     {
       title: "Postman Student Expert",
       organization: "Postman",
-      period: "Apr 2023 - May 2024",
+      period: "Apr 2023 – May 2024",
       description: "Actively educating students on API development, testing, and collaboration workflows using Postman.",
     },
     {
       title: "PoC - GDSC WOW",
       organization: "GDSC Pune",
-      period: "Mar 2023 - Mar 2023",
+      period: "Mar 2023",
       description: "Point of contact for GDSC Pune's flagship event WOW.",
     },
     {
       title: "Core Team Member",
       organization: "GDSC AISSMS IOIT Pune",
-      period: "Sep 2022 - Aug 2023",
+      period: "Sep 2022 – Aug 2023",
       description: "Cloud & Outreach.",
     },
     {
       title: "TnP Head, Computer Engineering Students' Association",
       organization: "AISSMS IOIT",
-      period: "Jul 2022 - Jun 2023",
+      period: "Jul 2022 – Jun 2023",
       description: "Training and placement POC for the Computer Department.",
     },
     {
       title: "Core Team Member",
       organization: "AISSMS IOIT ACM Student Chapter",
-      period: "Jul 2022 - May 2023",
+      period: "Jul 2022 – May 2023",
       description: "Contributed across advisory, finance, and event management, supporting planning, execution, and smooth operations of technical initiatives.",
     },
     {
       title: "University Leader",
       organization: "We Make Devs",
-      period: "Jun 2021 - Jun 2023",
+      period: "Jun 2021 – Jun 2023",
       description: "Worked towards making education accessible to all, for free. Established the community at my university, responsible for creating awareness, conducting workshops, and growing the programming culture on campus.",
     },
   ],
@@ -284,25 +283,25 @@ const resumeData: ResumeData = {
     {
       role: "Community Member",
       organization: "PUNE DAO",
-      period: "Jan 2023 - Present",
+      period: "Jan 2023 – Present",
       description: "Initiative designed to foster growth & development of the Web3 ecosystem within the city of Pune, bringing together blockchain developers, entrepreneurs, and enthusiasts.",
     },
     {
       role: "Community Member",
       organization: "Tech Thrusters",
-      period: "Jan 2023 - Present",
+      period: "Jan 2023 – Present",
       description: "A thriving community of innovators, creators, and lifelong learners.",
     },
     {
       role: "Global Member",
       organization: "Internet Society",
-      period: "Dec 2022 - Present",
+      period: "Dec 2022 – Present",
       description: "A global charity working to close the digital divide and advocate for a secure and open Internet that people can trust.",
     },
     {
       role: "Member",
       organization: "CNCF Pune",
-      period: "May 2021 - Present",
+      period: "May 2021 – Present",
       description: "The Cloud Native Computing Foundation is a subsidiary of the Linux Foundation, founded in 2015 to support cloud-native computing.",
     },
   ],

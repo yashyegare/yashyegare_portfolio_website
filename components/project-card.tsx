@@ -9,6 +9,8 @@ import type { Project } from "@/data/projects-data"
 const thumbnailSizes = "(min-width: 1536px) 430px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 2), calc(100vw - 4rem)"
 
 export function ProjectCard({ project, heading: Heading }: { project: Project; heading: "h2" | "h3" }) {
+  const demoLabel = project.demoLabel ?? "View demo"
+
   return (
     <Card data-reveal className="project-card group flex h-full flex-col overflow-hidden border-border/60">
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
@@ -38,20 +40,20 @@ export function ProjectCard({ project, heading: Heading }: { project: Project; h
           ))}
         </ul>
         {(project.demo || project.github) && (
-          <div className="mt-auto flex gap-2">
+          <div className="mt-auto grid grid-flow-col auto-cols-fr gap-2">
             {project.demo && (
-              <Button asChild size="sm" className="min-h-10 min-w-0 flex-1 px-2">
-                <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Demo for ${project.title}`}>
-                  <ExternalLink aria-hidden="true" />
-                  Demo
+              <Button asChild size="sm" className="min-h-11 min-w-0 whitespace-normal px-1.5 sm:px-2">
+                <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`${demoLabel}: ${project.title}`}>
+                  <ExternalLink aria-hidden="true" className="hidden sm:block" />
+                  {demoLabel}
                 </a>
               </Button>
             )}
             {project.github && (
-              <Button asChild variant="outline" size="sm" className="min-h-10 min-w-0 flex-1 px-2">
-                <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Code for ${project.title}`}>
-                  <Github aria-hidden="true" />
-                  Code
+              <Button asChild variant="outline" size="sm" className="min-h-11 min-w-0 whitespace-normal px-1.5 sm:px-2">
+                <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View source: ${project.title}`}>
+                  <Github aria-hidden="true" className="hidden sm:block" />
+                  View source
                 </a>
               </Button>
             )}
