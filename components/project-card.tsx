@@ -6,21 +6,21 @@ import { Card, CardContent } from "@/components/ui/card"
 import { PlaceholderImage } from "@/components/ui/placeholder-image"
 import type { Project } from "@/data/projects-data"
 
-const thumbnailSizes = "(min-width: 1536px) 430px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 2), calc(100vw - 4rem)"
+const thumbnailSizes = "(min-width: 1536px) 430px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5.5rem) / 2), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2rem)"
 
 export function ProjectCard({ project, heading: Heading }: { project: Project; heading: "h2" | "h3" }) {
   const demoLabel = project.demoLabel ?? "View demo"
 
   return (
     <Card data-reveal className="project-card group flex h-full flex-col overflow-hidden border-border/60">
-      <div className="relative aspect-video w-full overflow-hidden bg-muted">
+      <div className="project-thumbnail relative aspect-video w-full overflow-hidden border-b border-white/10 bg-zinc-950">
         {project.image ? (
           <Image
             src={project.image}
-            alt={project.title}
+            alt={project.imageAlt ?? ""}
             fill
             sizes={thumbnailSizes}
-            className="object-cover"
+            className="object-contain"
           />
         ) : (
           <PlaceholderImage type="project" title={project.title} className="h-full w-full" />
