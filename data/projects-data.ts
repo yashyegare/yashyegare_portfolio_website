@@ -3,6 +3,7 @@ export type Project = {
   title: string
   description: string
   image?: string | null
+  imageAlt?: string
   tags: string[]
   github: string | null
   demo: string | null
@@ -18,6 +19,7 @@ const projects: Project[] = [
       "I built a Formula 1 predictor that estimates whether a driver will reach the podium, score points, or finish outside the points.",
     image:
       "/images/f1-race-lab.webp",
+    imageAlt: "F1 Race Lab artwork with an illustrated race car and track outline.",
     tags: ["Next.js", "Tailwind CSS", "Python", "Flask", "PostgreSQL", "scikit-learn"],
     github: "https://github.com/yashyegare/Formula-1-Prediction",
     demo: "https://nextjs-app-yashyegare.vercel.app/",
@@ -30,6 +32,7 @@ const projects: Project[] = [
     description:
       "I built a shared SQLite memory server that lets Claude Desktop and Cursor share context with a tamper-evident audit trail.",
     image: "/images/mcp-memory-bridge-architecture.png",
+    imageAlt: "Claude Desktop and Cursor connect to an MCP server backed by a shared SQLite store.",
     tags: ["Python", "MCP", "SQLite"],
     github: "https://github.com/yashyegare/mcp-memory-bridge",
     demo: null,
