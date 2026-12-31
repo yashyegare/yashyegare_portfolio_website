@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#0d1416"/>
+  <g stroke="#5eead4" stroke-opacity=".07"><path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960M120 0v540M240 0v540M360 0v540M480 0v540M600 0v540M720 0v540M840 0v540"/></g>
+  <path d="M322 540c6-74 58-122 158-122s152 48 158 122z" fill="#1b2a2d"/>
+  <path d="M356 300c0-86 54-142 128-142 76 0 126 54 126 132 0 28-4 54-10 78-4 18-18 28-36 28H420c-38 0-64-38-64-96z" fill="#24383b" stroke="#5eead4" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M464 262h142c4 26 2 54-4 76H486c-26 0-42-16-42-40 0-22 8-36 20-36z" fill="#0d1416" stroke="#5eead4" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M488 284h84" stroke="#5eead4" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#5eead4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M316 172v-46h46M604 126h46v46M650 384v46h-46M362 430h-46v-46"/></g>
+  <rect x="316" y="78" width="112" height="34" rx="6" fill="#5eead4"/>
+  <text x="372" y="101" fill="#0d1416" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle">Helmet</text>
+</svg>

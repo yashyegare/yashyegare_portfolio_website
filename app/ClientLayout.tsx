@@ -5,7 +5,6 @@ import { Suspense, useEffect } from "react"
 import { usePathname } from "next/navigation"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import { ToastProvider } from "@/components/toast-provider"
 
 export default function ClientLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname()
@@ -41,7 +40,6 @@ export default function ClientLayout({ children }: { children: ReactNode }) {
         <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-16">{children}</main>
       </Suspense>
       <Footer />
-      <ToastProvider />
     </div>
   )
 }

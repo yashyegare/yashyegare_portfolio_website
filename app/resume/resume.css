@@ -9,6 +9,12 @@
     margin: 14mm;
   }
 
+  /* The site is dark, which would otherwise print black page margins. */
+  html:has(.resume-page) {
+    color-scheme: light;
+    background: white;
+  }
+
   body:has(.resume-page) {
     background: white !important;
   }
@@ -44,6 +50,8 @@
 
   .resume-page > div {
     display: block !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
     margin-top: 12pt !important;
   }
 
@@ -55,8 +63,8 @@
     break-after: avoid;
   }
 
-  .resume-page #experience .border,
-  .resume-page #education .border {
+  .resume-page #experience article,
+  .resume-page #education > div {
     break-inside: avoid;
   }
 }

@@ -1,14 +1,14 @@
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react"
 import { CopyEmailButton } from "@/components/copy-email-button"
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
 import resumeData from "@/data/resume-data"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: "Get in touch with Yash Yegare about projects, collaborations, or opportunities.",
-  alternates: { canonical: "/contact" },
-}
+  path: "/contact",
+})
 
 export default function ContactPage() {
   const { email, location, github, linkedin } = resumeData.personalInfo
@@ -22,7 +22,7 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <Card className="mt-6 max-w-3xl border-white/10 bg-zinc-950 p-5 sm:p-7">
+      <div className="mt-10 max-w-3xl border-t border-white/10 pt-8">
         <h2 className="text-xl font-semibold tracking-tight">Email</h2>
         <p className="mt-2 select-all break-all text-zinc-300">{email}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -31,7 +31,7 @@ export default function ContactPage() {
           </Button>
           <CopyEmailButton email={email} />
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-4 text-sm text-zinc-400">
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/10 pt-4 text-sm text-zinc-400">
           <p className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="h-4 w-4" />{location}</p>
           <a href={`https://${linkedin}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-zinc-300 hover:text-teal-200">
             <Linkedin aria-hidden="true" className="h-4 w-4" /> LinkedIn <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -42,7 +42,7 @@ export default function ContactPage() {
             </a>
           )}
         </div>
-      </Card>
+      </div>
     </div>
   )
 }

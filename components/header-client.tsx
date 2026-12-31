@@ -11,18 +11,16 @@ interface HeaderClientProps {
 }
 
 export function HeaderClient({ navItems }: HeaderClientProps) {
-  const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
-
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
+  // Remember where the menu was opened, so any navigation closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 768px)")
     const closeOnDesktop = () => {
-      if (desktop.matches) setOpen(false)
+      if (desktop.matches) setOpenOn(null)
     }
     desktop.addEventListener("change", closeOnDesktop)
     return () => desktop.removeEventListener("change", closeOnDesktop)
@@ -33,7 +31,7 @@ export function HeaderClient({ navItems }: HeaderClientProps) {
       className="flex flex-1 justify-end md:justify-start"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
-          setOpen(false)
+          setOpenOn(null)
           toggle.current?.focus()
         }
       }}
@@ -42,11 +40,11 @@ export function HeaderClient({ navItems }: HeaderClientProps) {
         ref={toggle}
         size="icon"
         variant="ghost"
-        className="h-11 w-11 md:hidden"
+        className="-mr-3 h-11 w-11 md:hidden"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={open}
         aria-controls="primary-navigation"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpenOn(open ? null : pathname)}
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </Button>
@@ -63,7 +61,7 @@ export function HeaderClient({ navItems }: HeaderClientProps) {
               key={path}
               href={path}
               aria-current={active ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={() => setOpenOn(null)}
               className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors ${
                 active ? "bg-white/10 text-white" : "text-zinc-300 hover:bg-white/5 hover:text-white"
               }`}

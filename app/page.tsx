@@ -12,23 +12,23 @@ export default function Home() {
     <div className="container page-shell portfolio-home">
       <ServerHeroSection />
 
-      <div id="featured-projects" tabIndex={-1} className="mt-6 scroll-mt-20 sm:mt-9">
+      <div id="featured-projects" tabIndex={-1} className="mt-12 scroll-mt-20 sm:mt-14">
         <FeaturedProjects />
       </div>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2 sm:mt-14">
-        <section data-reveal aria-labelledby="about-title" className="rounded-2xl border border-white/10 bg-zinc-950 p-5 sm:p-6">
+      <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 sm:mt-20 sm:pt-12 md:grid-cols-2 md:gap-12">
+        <section data-reveal aria-labelledby="about-title">
           <h2 id="about-title" className="text-2xl font-semibold tracking-tight">About Me</h2>
-          <p className="mt-2 text-sm font-medium text-teal-200">{resumeData.summary[0]}</p>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+          <p className="mt-3 text-sm font-medium text-teal-200">{resumeData.summary[0]}</p>
+          <p className="mt-2 max-w-md leading-relaxed text-zinc-300">
             I’m pursuing an {education.degree} at {education.institution} in Pune.
           </p>
         </section>
 
-        <section data-reveal aria-labelledby="contact-title" className="rounded-2xl border border-teal-200/15 bg-teal-300/5 p-5 sm:p-6">
+        <section data-reveal aria-labelledby="contact-title">
           <h2 id="contact-title" className="text-2xl font-semibold tracking-tight">Get in Touch</h2>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-300">Reach out about a project, collaboration, or opportunity.</p>
-          <Button asChild variant="outline" className="mt-4 min-h-11 border-teal-200/25 text-teal-200 hover:text-teal-100">
+          <p className="mt-3 max-w-md leading-relaxed text-zinc-300">Reach out about a project, collaboration, or opportunity.</p>
+          <Button asChild variant="outline" className="mt-5 min-h-11">
             <Link href="/contact">Contact Me <ArrowUpRight aria-hidden="true" /></Link>
           </Button>
         </section>

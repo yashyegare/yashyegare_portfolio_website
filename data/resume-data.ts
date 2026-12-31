@@ -10,7 +10,6 @@ export type WorkExperience = {
   company: string
   period: string
   location: string
-  startsAt?: string
   responsibilities: string[]
   previousRoles?: PreviousRole[]
 }
@@ -37,7 +36,7 @@ export type ResumeData = {
     linkedin: string
     github: string | null
     website: string
-    photo?: string
+    photo: string
   }
   summary: string[]
   skills: {
@@ -66,7 +65,7 @@ const resumeData: ResumeData = {
     linkedin: "linkedin.com/in/yashyegare/",
     github: "github.com/yashyegare/",
     website: "leetcode.com/u/yashhx18/",
-    photo: "/images/profile.png",
+    photo: "/images/portrait.jpg",
   },
   summary: ["Developer / Tinkerer / Absurdist"],
   education: {
@@ -87,7 +86,6 @@ const resumeData: ResumeData = {
       title: "Founding Engineer",
       company: "Kodeshala LLP",
       period: "Jan 2027 – Present",
-      startsAt: "2027-01-01T00:00:00+05:30",
       location: "Remote",
       responsibilities: [],
       previousRoles: [
