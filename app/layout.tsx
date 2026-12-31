@@ -1,63 +1,33 @@
 import type React from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import ClientLayout from "./ClientLayout";
 import { Analytics } from "@vercel/analytics/react";
+import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/metadata";
 import "./globals.css";
 
-const SITE_URL = "https://www.yashyegare.me";
-const SITE_DESCRIPTION = "Yash Yegare is a software developer in Pune building backend systems, AI tools, and web applications.";
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Yash Yegare | Software Developer",
-    template: "%s | Yash Yegare",
-  },
-  description: SITE_DESCRIPTION,
-  keywords: [
-    "Software Engineer",
-    "Python Developer",
-    "FastAPI",
-    "GraphQL",
-    "Backend Development",
-    "Yash Yegare",
-  ],
-  authors: [{ name: "Yash Yegare" }],
-  creator: "Yash Yegare",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: SITE_URL,
+  ...pageMetadata({
     title: "Yash Yegare | Software Developer",
-    description: SITE_DESCRIPTION,
-    siteName: "Yash Yegare Portfolio",
-    images: [
-      {
-        url: "/images/profile.png",
-        width: 800,
-        height: 800,
-        alt: "Yash Yegare",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Yash Yegare | Software Developer",
-    description: SITE_DESCRIPTION,
-    images: ["/images/profile.png"],
-  },
+    description: "Yash Yegare is a software developer in Pune building backend systems, AI tools, and web applications.",
+    path: "/",
+  }),
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon-16x16.png",
     apple: "/apple-touch-icon.png",
   },
-  generator: "v0.dev",
 };
+
+// Regenerate daily so the footer year stays current.
+export const revalidate = 86400;
+
+export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
 const personJsonLd = {
   "@context": "https://schema.org",

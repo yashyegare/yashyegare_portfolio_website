@@ -1,6 +1,5 @@
 import { jsPDF } from "jspdf"
 import resumeData from "@/data/resume-data"
-import { getRoleStatus } from "@/lib/resume-role-status"
 
 export const dynamic = "force-dynamic"
 
@@ -19,7 +18,6 @@ function createResumePdf() {
   const bottom = doc.internal.pageSize.getHeight() - margin
   let y = margin
   const { personalInfo, experience, education, skills } = resumeData
-  const now = Date.now()
 
   doc.setProperties({ title: `${personalInfo.name} - Resume`, author: personalInfo.name })
 
@@ -64,9 +62,8 @@ function createResumePdf() {
   ])
 
   for (const [index, job] of experience.entries()) {
-    const status = getRoleStatus(job, now)
     const roles = [
-      { title: job.title, period: status.badge === "Incoming" ? `Incoming, starts ${status.period}` : status.period, responsibilities: job.responsibilities, summary: undefined },
+      { title: job.title, period: job.period, responsibilities: job.responsibilities, summary: undefined },
       ...(job.previousRoles ?? []),
     ]
     block([

@@ -2,7 +2,7 @@ export type Project = {
   id: number
   title: string
   description: string
-  image?: string | null
+  image: string
   imageAlt?: string
   tags: string[]
   github: string | null
@@ -11,10 +11,10 @@ export type Project = {
   featured?: boolean
 }
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     id: 4,
-    title: "F-1 Race Winner Prediction",
+    title: "F1 Race Lab",
     description:
       "I built a Formula 1 predictor that estimates whether a driver will reach the podium, score points, or finish outside the points.",
     image:
@@ -66,9 +66,10 @@ const projects: Project[] = [
     title: "Helmet detection system",
     description: "Automatic Helmet Detection for Bike Riders using Surveillance Videos in real-time.",
     image:
-      "/images/vois.png",
+      "/images/helmet-detection.svg",
+    imageAlt: "Illustration of a detection box drawn around a motorcycle rider's helmet.",
     tags: ["Machine Learning"],
-    github: "https://github.com/yashyegare/helmet-detection",
+    github: null,
     demo: null,
   },
   {
@@ -85,8 +86,3 @@ const projects: Project[] = [
 ]
 
 export const featuredProjects = projects.filter((project) => project.featured)
-
-export default {
-  projects,
-  featuredProjects,
-}
