@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { FeaturedProjects } from "@/components/featured-projects"
+import { RevealOnScroll } from "@/components/reveal-on-scroll"
 import { ServerHeroSection } from "@/components/server-hero-section"
 import { Button } from "@/components/ui/button"
 import resumeData from "@/data/resume-data"
@@ -33,6 +34,7 @@ export default function Home() {
           </Button>
         </section>
       </div>
+      <RevealOnScroll />
     </div>
   )
 }

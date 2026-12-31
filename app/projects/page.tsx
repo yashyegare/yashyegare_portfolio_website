@@ -1,4 +1,5 @@
 import { ProjectCard } from "@/components/project-card"
+import { RevealOnScroll } from "@/components/reveal-on-scroll"
 import { projects } from "@/data/projects-data"
 import { pageMetadata } from "@/lib/metadata"
 
@@ -18,6 +19,7 @@ export default function ProjectsPage() {
           <ProjectCard key={project.id} project={project} heading="h2" />
         ))}
       </div>
+      <RevealOnScroll />
     </div>
   )
 }

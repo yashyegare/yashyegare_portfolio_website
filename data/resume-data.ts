@@ -59,7 +59,7 @@ export type ResumeData = {
 const resumeData: ResumeData = {
   personalInfo: {
     name: "Yash Yegare",
-    title: "Software Developer",
+    title: "Founding Engineer at Kodeshala LLP",
     email: "tbzyash1@gmail.com",
     location: "Pune, India",
     linkedin: "linkedin.com/in/yashyegare/",

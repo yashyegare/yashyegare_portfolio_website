@@ -7,8 +7,7 @@ import { Button } from "@/components/ui/button"
 import resumeData from "@/data/resume-data"
 
 export function ServerHeroSection() {
-  const { name, location, photo, github, linkedin, email } = resumeData.personalInfo
-  const [currentRole] = resumeData.experience
+  const { name, title, location, photo, github, linkedin, email } = resumeData.personalInfo
 
   const links = [
     ...(github ? [{ label: "GitHub", href: `https://${github}`, icon: Github }] : []),
@@ -37,7 +36,7 @@ export function ServerHeroSection() {
               {name}
             </h1>
             <p className="mt-1.5 text-pretty text-sm font-medium text-teal-200 sm:text-base">
-              {currentRole.title} at {currentRole.company}
+              {title}
             </p>
           </div>
         </div>
